@@ -1,0 +1,14 @@
+<?php
+/**
+ * Plugin Name: WebP Küçük Kopyalar
+ * Description: PNG/JPG yüklemelerinin küçük kopyalarını WebP üretir. Orijinal dosya değişmez.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_filter( 'image_editor_output_format', function ( $formats ) {
+	$formats['image/png']  = 'image/webp';
+	$formats['image/jpeg'] = 'image/webp';
+	return $formats;
+} );
